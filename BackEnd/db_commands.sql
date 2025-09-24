@@ -25,3 +25,50 @@ CREATE TABLE blog_posts (
   updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 
+
+
+
+
+
+-- Generated tables
+
+BEGIN;
+
+
+CREATE TABLE IF NOT EXISTS public.blog_posts
+(
+    id serial NOT NULL,
+    title character varying(255) COLLATE pg_catalog."default",
+    content text COLLATE pg_catalog."default" NOT NULL,
+    created_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    author character varying(255) COLLATE pg_catalog."default",
+    date character varying(255) COLLATE pg_catalog."default",
+    image bytea,
+    author_id integer,
+    CONSTRAINT blog_posts_pkey PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS public.users
+(
+    id serial NOT NULL,
+    username character varying(50) COLLATE pg_catalog."default" NOT NULL,
+    password character varying(255) COLLATE pg_catalog."default" NOT NULL,
+    email character varying(255) COLLATE pg_catalog."default",
+    role character varying(50) COLLATE pg_catalog."default" DEFAULT 'user'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    first_name character varying(50) COLLATE pg_catalog."default",
+    last_name character varying(50) COLLATE pg_catalog."default",
+    CONSTRAINT users_pkey PRIMARY KEY (id),
+    CONSTRAINT users_email_key UNIQUE (email),
+    CONSTRAINT users_username_key UNIQUE (username)
+);
+
+ALTER TABLE IF EXISTS public.blog_posts
+    ADD CONSTRAINT fk_author FOREIGN KEY (author_id)
+    REFERENCES public.users (id) MATCH SIMPLE
+    ON UPDATE NO ACTION
+    ON DELETE SET NULL;
+
+END;

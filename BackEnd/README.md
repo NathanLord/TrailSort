@@ -59,5 +59,6 @@ SECRET_KEY=whatever your secret key is
 ```
 
 # Run app
+```.\venv\Scripts\activate```
 
 ```python app.py```
