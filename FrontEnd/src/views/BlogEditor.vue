@@ -217,10 +217,10 @@ const publishModel = async () => {
           <!-- Display Image if Available -->
           <v-img v-if="imagePreview" :src="imagePreview" contain max-height="800px" width="100%"></v-img>
 
-          
-          <div class="mt-8" v-html="contentModel"></div>
+          <!-- Preview -->
+          <div class="ql-editor mt-8" v-html="contentModel"></div>
 
-          <!-- <div class="ql-editor" v-html="contentModel"></div> -->
+          <!-- <div class="mt-8" v-html="contentModel"></div> -->
 
         </v-col>
       </v-row>

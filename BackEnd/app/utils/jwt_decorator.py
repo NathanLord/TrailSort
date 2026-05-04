@@ -25,7 +25,13 @@ def token_required(f):
         try:
             # Decode the token using the secret key
             data = jwt.decode(token, JWT_SECRET_KEY, algorithms=["HS256"])
-            public_id = data['public_id']  # public_id is an argument
+             
+            current_user = {
+                "id": data["public_id"],
+                "username": data["username"],
+                "role": data["role"]
+            }
+
 
 
         except jwt.ExpiredSignatureError:
@@ -38,6 +44,18 @@ def token_required(f):
             return jsonify({'message': str(e)}), 401
 
         # Pass object to the route function
-        return f(public_id, *args, **kwargs)
+        return f(current_user, *args, **kwargs)
 
     return decorated
+
+# Decorator to require a valid JWT token with admin role
+def admin_required(f):
+    @wraps(f)
+    def decorated(current_user, *args, **kwargs):
+        if current_user.get("role") != "admin":
+            return jsonify({"message": "Admins only"}), 403
+
+        return f(current_user, *args, **kwargs)
+
+    return decorated
+

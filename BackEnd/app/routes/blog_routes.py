@@ -2,9 +2,12 @@ from flask import Blueprint, request, jsonify, send_file
 import os
 from werkzeug.utils import secure_filename
 import logging
+
 from app.config import UPLOAD_FOLDER
 from app.controllers.blog_editor_publish import publish_blog   
 from app.controllers.blog_retrieve import retrieve_blogs, retrieve_blog_post
+from app.utils.jwt_decorator import token_required, admin_required
+
 
 bp = Blueprint('blog_routes', __name__)
 
@@ -21,13 +24,14 @@ def allowed_file(filename):
            filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
 @bp.route('/blog/editor', methods=['POST'])
-def publish_blog_post():
+@token_required
+@admin_required
+def publish_blog_post(current_user):
         try:
 
                 # Handle multipart form data
                 title = request.form.get('title')
                 content = request.form.get('content')
-                author = request.form.get('author')
                 date = request.form.get('date')
                 
                 # Process the image
@@ -38,13 +42,13 @@ def publish_blog_post():
                     image_binary = image_file.read()
 
                     # Pass the blog data and image binary to the controller
-                    publish_blog(title, content, author, date, image_binary)
+                    publish_blog(title, content, current_user["username"], date, image_binary)
 
                     return jsonify({
                         'message': 'Blog post published successfully with image!',
                         'data': {
                             'title': title,
-                            'author': author,
+                            'author': current_user["username"],
                             'date': date,
                         }
                     }), 200

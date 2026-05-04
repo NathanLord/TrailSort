@@ -44,6 +44,14 @@ def signup_user(username, password, firstName, lastName, email):
 
         if result:
             raise ValueError("Username already exists")
+        
+         # Check db for user
+        query_check = sql.SQL("SELECT * FROM users WHERE email = %s")
+        cur.execute(query_check, (email,))
+        result = cur.fetchone()
+
+        if result:
+            raise ValueError("Email already exists")
 
         # Insert
         query_insert = sql.SQL("INSERT INTO users (username, password, email, first_name, last_name) VALUES (%s, %s, %s, %s, %s)")

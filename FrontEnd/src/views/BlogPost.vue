@@ -21,7 +21,7 @@
               <v-img v-if="blog.image" :src="blog.image" contain max-height="800px" width="100%"></v-img>
 
               <!-- Display the Blog Content -->
-              <div class="mt-8" v-html="blog.content"></div>
+              <div class="ql-editor mt-8" v-html="blog.content"></div>
             </div>
 
             <!-- Display loading or error message if no blog data -->
@@ -42,6 +42,7 @@
   <script setup>
   import { ref, onMounted } from 'vue';
   import { useRoute } from 'vue-router';  // Import to access route params
+  import 'quill/dist/quill.snow.css'
   
   const route = useRoute();  // Get the current route
   const blog = ref(null);  // To store the blog post data
@@ -49,7 +50,6 @@
 
   const backendUrl = import.meta.env.VITE_BACKEND_URL
   
-
   const fetchBlogPost = async (id) => {
         try {
             const headers = {
@@ -100,3 +100,12 @@
   });
   </script>
   
+  <style scoped>
+
+.ql-editor {
+  margin: 0;         /* Remove any margins */
+  padding: 10px;     /* Optional: Adjust padding as needed */
+  line-height: 1.5;  /* Optional: Adjust line height for better spacing */
+}
+
+</style>

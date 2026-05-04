@@ -65,24 +65,6 @@
     const blogPosts = ref([]);
     const error = ref(null);
 
-    const cards = [
-    {
-        title: 'Magento Forests',
-        content: 'Travel to the best outdoor experience on planet Earth. A vacation you will never forget!',
-        image: 'https://cdn.vuetifyjs.com/images/cards/forest-art.jpg'
-    },
-    {
-        title: 'Desert Oasis',
-        content: 'Enjoy the golden sunsets and unique landscapes of the desert.',
-        image: 'https://cdn.vuetifyjs.com/images/cards/sunshine.jpg'
-    },
-    {
-        title: 'Mountain Escape',
-        content: 'Find peace and quiet among the peaks and fresh mountain air.',
-        image: 'https://cdn.vuetifyjs.com/images/cards/house.jpg'
-    },
-    // Add more cards as needed
-    ];
 
     const goToBlogPost = (id) => {
       //console.log('Navigating to blog post with ID:', id);

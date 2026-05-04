@@ -46,6 +46,7 @@ def login_user(username, password):
         if not user:
             raise ValueError("User does not exist")
 
+        username = user[1]
         stored_password_hash = user[2]  # third column in db is password
         first_name = user[3]  # fourth column in db is first_name
         last_name = user[4]  # fifth column in db is last_name
@@ -58,11 +59,14 @@ def login_user(username, password):
         if check_password_hash(stored_password_hash, password):
             token = jwt.encode({
                 'public_id': user[0],  # UserID is the first column in db
+                'username': username,
+                'role': role,
                 'exp': datetime.now(timezone.utc) + timedelta(minutes=30)  # Expiration time
             }, JWT_SECRET_KEY, algorithm='HS256')  
 
             return {
                 'token': token, 
+                'username': username,
                 'first_name': first_name,
                 'last_name': last_name,
                 'role': role

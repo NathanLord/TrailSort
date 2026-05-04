@@ -1,15 +1,12 @@
 import logging
-
 import psycopg2
+
 from psycopg2 import sql
 from app.extensions import db  # db in extensions
 from sqlalchemy.engine.url import make_url
-
-
-import jwt
 from datetime import datetime, timedelta, timezone
-
 from app.config import Config  
+
 JWT_SECRET_KEY = Config.JWT_SECRET_KEY
 
 

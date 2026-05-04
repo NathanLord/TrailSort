@@ -16,7 +16,7 @@ const routes = [
     { path: '/user', component: UserPage, name: 'userPage' },
     { path: '/blog', component: BlogPage, name: 'blog' },
     { path: '/blog/:id', component: BlogPost, name: 'blog-post' }, // This is the dynamic route
-    { path: '/blog/editor', component: BlogEditor, name: 'blogEditor',  meta: { requiresAuth: true } },
+    { path: '/blog/editor', component: BlogEditor, name: 'blogEditor',  meta: { requiresAuth: true, requiresAdmin: true } },
     
 ]
 
@@ -29,11 +29,16 @@ const router = createRouter({
 
 router.beforeEach((to, from, next) => {
     const authStore = useAuthStore()
-    if (to.meta.requiresAuth) {
-        if (!authStore.isAuthenticated) {
-            alert('Access Denied! Please log in.')
-            return next('/') // Redirect unauthorized users
-        }
+    // Auth check
+    if (to.meta.requiresAuth && !authStore.isAuthenticated) {
+        alert('Access Denied! Please log in.')
+        return next('/user') // redirect to login/user page
+    }
+
+    // Role check
+    if (to.meta.requiresAdmin && authStore.role !== 'admin') {
+        alert('Access Denied! Admins only.')
+        return next('/') // redirect non-admins home
     }
     next()
 })
